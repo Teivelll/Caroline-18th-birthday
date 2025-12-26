@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Baby 🎀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: #ffd6ea;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+}
+.show { display: flex; }
+
+h1, h2 {
+  font-family: 'Pacifico', cursive;
+  color: #ff4fa3;
+}
+
+button {
+  background: #ff4fa3;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 14px 26px;
+  font-size: 16px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+input {
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Gift */
+.gift {
+  width: 220px;
+  height: 170px;
+  margin: 24px 0 32px;
+  position: relative;
+  cursor: pointer;
+}
+.box {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#ff5fa7, #ff2f92);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.lid {
+  position: absolute;
+  top: -45px;
+  width: 100%;
+  height: 45px;
+  background: #ff85c1;
+  border-radius: 18px 18px 6px 6px;
+}
+.bow {
+  position: absolute;
+  top: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 38px;
+}
+
+/* Letter box */
+.letterBox {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 75vh;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.close {
+  text-align: right;
+  color: #ff4fa3;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.single-rose {
+  width: 140px;
+  margin: 24px 0;
+}
+
+.friend-btn {
+  width: 100%;
+  max-width: 280px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="passwordScreen" class="screen show">
+  <h1>🎉 HAPPY BIRTHDAY BABY 🎉</h1>
+  <p>What’s the password?</p>
+  <input id="password" type="password">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- GIFT -->
+<div id="giftScreen" class="screen">
+  <h2>I made something just for you 💕</h2>
+  <div class="gift" onclick="next('letterScreen')">
+    <div class="lid"></div>
+    <div class="box"></div>
+    <div class="bow">🎀</div>
+  </div>
+  <p>Tap to open your gift, baby 🎁</p>
+</div>
+
+<!-- YOUR LETTER -->
+<div id="letterScreen" class="screen">
+  <div class="letterBox">
+    <h2>HAPPY BIRTHDAY, BABY.</h2>
+    <p>
+I’ve been thinking about what I want to say to you, and honestly, no matter how many times I try to put it into words, it never feels enough. But I still want to try—because you deserve to know how much you mean to me.<br><br>
+
+Thank you.<br>
+Thank you for being patient with me, even during the moments when I’m not at my best. Thank you for understanding me in ways that no one can, and for loving me in ways that feel safe. Thank you for being gentle with my heart, you’re the only one who’s not afraid to hold it tight even when it’s about to explode. And lastly, thank you for staying, even when things aren’t easy.<br><br>
+
+I appreciate you so much—every little thing you do, even the things you do without realizing how much they mean to me. Such as the way you care, the way you listen, and your consistency. I see all of it, baby. I really do. And I don’t want to take any of it for granted.<br><br>
+
+You make me want to be better, not because you ask me to, but because loving you makes me want to grow. You inspire me in ways you probably don’t even notice. You make me want to try harder, love deeper, and become someone who can take care of you the way you deserve.<br><br>
+
+Being away from you is hard. Some days are harder than others. But loving you has never felt like a burden; rather, it has always felt like a choice I would make again and again. I want to be with you in every special moment, every milestone, and every achievement you reach. Even if I can’t always be there physically, my heart will always be with you and beat for you.<br><br>
+
+I miss you so much. I miss your hugs, your touch, and the comfort of being close to you. I can hardly wait to see you soon, to finally be near you again.<br><br>
+
+I hope life is kind to you. And if it ever isn’t, I’ll always be here—to protect you, support you, and take care of you.<br><br>
+
+Mako.<br>
+My baby.<br>
+My wifey.<br>
+Asawa ko.<br><br>
+
+I love you with all my hypothalamus babyyy.<br><br>
+
+Happy birthday, my wifey. 🤍<br>
+Always.
+    </p>
+    <button onclick="next('roseScreen')">Continue 🌸</button>
+  </div>
+</div>
+
+<!-- ROSE + FRIENDS -->
+<div id="roseScreen" class="screen">
+  <h2>You are deeply loved, baby</h2>
+  <img src="pink-rose.png" class="single-rose" alt="Pink Rose">
+
+  <p>Letters from the people who love you</p>
+
+  <button class="friend-btn" onclick="openFriend(mawi)">Mawi’s Letter</button>
+  <button class="friend-btn" onclick="openFriend(chevy)">Chevy’s Letter</button>
+  <button class="friend-btn" onclick="openFriend(nicole)">Nicole’s Letter</button>
+  <button class="friend-btn" onclick="openFriend(bleesie)">Bleesie’s Letter</button>
+  <button class="friend-btn" onclick="openFriend(paul)">Paul’s Letter</button>
+</div>
+
+<!-- FRIEND LETTER -->
+<div id="friendScreen" class="screen">
+  <div class="letterBox">
+    <div class="close" onclick="next('roseScreen')">✕ Close</div>
+    <p id="friendText"></p>
+  </div>
+</div>
+
+<script>
+function next(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+}
+
+function checkPassword() {
+  const input = document.getElementById('password').value;
+  if (input === "122707") {
+    next('giftScreen');
+  } else {
+    alert("Wrong password, baby 💗");
+  }
+}
+
+function openFriend(text) {
+  next('friendScreen');
+  document.getElementById('friendText').innerText = text;
+}
+
+/* FRIEND LETTERS */
+const mawi = `HAPPY LEGALITY CAROLINEEE!!!
+
+omg omg omgggggggg!! happy happy birthday carol huhu, itz been zooo long since nagkakilala tayo way back 2021, we're still 13, 14 way back then potcha masyado pa tayong imma nun HAHSHAHAHHSH thankful ako na nagcriss paths natin and naging friends tayo huhu. wish ko sayo ay matupad mga wishes, goals, and dreams mo sa buhay, di ko na pahahabain to ah. AGAAAAAIIIINNNN HAPPY LEGALITY MY BBG, MY CAROLINE, MY KAAWAY, MY ONE CALL AWAY FRIEND, MY SANDALAN AND MY TAGA ADVICE HUHU I MISS YOU SANA MAGKITA NA USSSS, LOVELOTSSSS`;
+
+const chevy = `HAPPY BIRTHDAY CAROOOL! I just want to thank you for always having my back, biskan pirmi mo ko gina judge, and bal an ko kadlawan moko sa letter ngani HAHAHAHAHA char. Still, Im really grateful that you’re always willing to listen to my rants and all the nonsense things I say and thank you for always being there when I needed someone to lean on. I still remember the time you canceled your filming just to accompany me because I was sad, and I’m truly thankful for that. Wishing you the happiest birthday, and I hope our friendship will lasts until we finally reach our dreams✨
+
+Don't judge me plsssss, ito lang kasi ang makakaya ko charT~T`;
+
+const nicole = `Hi Caroline, Happy birthday to you. Hope you'll enjoy your life fully and more birthdays to come, congrats that you finally reached this age and wish you an healthy and successful life that you deserved. Again Happy birthday, enjoy your day and don't forget to love yourself mwaaa!!✨✨`;
+
+const bleesie = `Happy Birthday, sweet!! mal-am kana☹️ salamat kay ara ka permi kung gusto ko mag rant biskan na irita kana mamati sa akon HAHAHAHHA. Wish ko lang kay tani mag dugay kamo dalawa ni bebe mo kay bal-an ko nga seryuso kana gid saiya, hindi na ni ikawwwwwww kay du wala ka man labot dati mag uyab²😭 ako na lang single pero tani may ereto ka sakon bwas hehe. Iloveu girl!😘`;
+
+const paul = `Hi, Caroline. Happy happy birthday to u!!My wish for u is matupad mo mga wants mo sa life and a healthy body and mind. Always choose happiness in your life, galingan mo rin sa acads mo at mag co-college ka na rin. Be ready ka!! Anw kahit hindi tayo ka ganon mag usap laging mong tandaan na nandito lang si Paul/Kody for u kahit saang battles mo life mo! And many years of friendship pa sating tatlo hahaha see u very soonest! Happy birthday Carol!!`;
+</script>
+
+</body>
+</html>
